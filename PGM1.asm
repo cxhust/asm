@@ -1,5 +1,5 @@
            CPU     "8086.TBL"      ; CPU TABLE
-           HOF     "INT8"         ; HEX OUTPUT FORMAT///
+           HOF     "INT8"         ; HEX OUTPUT FORMAT//////////
 
 	   ORG 400H
 
