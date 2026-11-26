@@ -1,0 +1,12 @@
+ 0000                      CPU     "8086.TBL"      ; CPU TABLE
+ 0000                      HOF     "INT8"         ; HEX OUTPUT FORMAT
+                
+ 0400           	   ORG 400H
+                
+ 0400 B001      START	   MOV AL,1
+ 0402 E600      	   OUT 0,AL
+ 0404 CC        	   INT 3	  
+                
+ 0000           	   END
+0400  START              
+

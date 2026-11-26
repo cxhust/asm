@@ -1,0 +1,54 @@
+ 0000                      CPU     "8086.TBL"      ; CPU TABLE
+ 0000                      HOF     "INT8"         ; HEX OUTPUT FORMAT
+                
+ D010 =         byte2led_far equ 0d010h  
+                
+ 03FC                      org 3fch
+                	
+ 03FC 00        	   dfb service_timer&0ffh
+ 03FD 05        	   dfb  service_timer>>8
+                	  
+ 03FE 00        	   dfb 0
+ 03FF 00        	   dfb 0
+                
+ 0400           	   org 400h
+                
+ 0400 FB        	   sti
+ 0401           main
+ 0401 BE2CFF    	   mov si,0ff2ch
+ 0404 9A00D000F0	   CALL  FAR PTR 0d000h,0f000h 
+ 0409 EBF6      	   jmp main
+                
+ 0500           	   org 500h
+                
+ 0500           service_timer
+                
+ 0500 50        	   push ax
+                	   
+ 0501 A00000    	   mov al,[0]
+ 0504 FEC0      	   inc al
+ 0506 A20000    	   mov [0],al
+ 0509 3C0A      	   cmp al,10  ; 10 ticks
+ 050B 7517      	   jnz skip
+                	   
+ 050D B000      	   mov al,0
+ 050F A20000    	   mov [0],al
+ 0512 A00100    	   mov al,[1]
+ 0515 0401      	   add al,1
+ 0517 27        	   daa
+ 0518 A20100    	   mov [1],al
+                	   
+ 051B E600      	   out 0,al
+                	   
+ 051D 56        	   push si
+ 051E 9A10D000F0	   call far ptr byte2led_far,0f000h
+ 0523 5E        	   pop si
+                	   
+ 0524 58        skip	   pop ax
+                
+ 0525 CF                   iret
+                
+ 0000           	   end
+D010  BYTE2LED_FAR       0401  MAIN               0500  SERVICE_TIMER      
+0524  SKIP               
+

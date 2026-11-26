@@ -1,0 +1,52 @@
+ 0000                      CPU     "8086.TBL"      ; CPU TABLE
+ 0000                      HOF     "INT8"         ; HEX OUTPUT FORMAT
+                
+ D000 =         SCAN_DISPLAY  EQU 0D000H
+ F000 =         CS_SEGMENT    EQU 0F000H
+                
+ 0400           	   ORG 400H
+                
+ 0400 B96400    START	   MOV CX,100
+                	   
+ 0403 51        ON	   PUSH CX
+ 0404 BE2004               MOV SI,TEXT1
+ 0407 9A00D000F0           CALL  FAR PTR SCAN_DISPLAY,CS_SEGMENT ; FD000H 
+ 040C 59        	   POP CX
+ 040D E2F4      	   LOOP ON
+                
+ 040F B9C800    	   MOV CX,200
+                
+ 0412 51        OFF	   PUSH CX
+ 0413 BE2804               MOV SI,TEXT2
+ 0416 9A00D000F0           CALL  FAR PTR SCAN_DISPLAY,CS_SEGMENT ; FD000H 
+ 041B 59        	   POP CX
+ 041C E2F4      	   LOOP OFF
+                
+ 041E EBE0      	   JMP START
+                
+                	   
+                
+ 0420 00        TEXT1      DFB 0
+ 0421 00                   DFB 0
+ 0422 00        	   DFB 0
+ 0423 3F        	   DFB 3fh ; O
+ 0424 38        	   DFB 38h ; L
+ 0425 38        	   DFB 38h ; L
+ 0426 79        	   DFB 79h ; E 
+ 0427 76        	   DFB 76h ; H
+                
+                
+ 0428 00        TEXT2      DFB 0
+ 0429 00                   DFB 0
+ 042A 00        	   DFB 0
+ 042B 00        	   DFB 0
+ 042C 00        	   DFB 0
+ 042D 00        	   DFB 0
+ 042E 00        	   DFB 0 
+ 042F 00        	   DFB 0
+                
+ 0000           	   END
+F000  CS_SEGMENT         0412  OFF                0403  ON                 
+D000  SCAN_DISPLAY       0400  START              0420  TEXT1              
+0428  TEXT2              
+

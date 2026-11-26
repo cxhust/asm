@@ -1,0 +1,20 @@
+ 0000                      CPU     "8086.TBL"      ; CPU TABLE
+ 0000                      HOF     "INT8"         ; HEX OUTPUT FORMAT
+                
+ 0400           	   ORG 400H
+                
+ 0400 B001      START	   MOV AL,1
+                
+ 0402 E600      LOOP	   OUT 0,AL
+ 0404 D0C0      	   ROL  AL,1
+ 0406 E80200    	   CALL DELAY
+ 0409 EBF7      	   JMP LOOP
+                
+ 040B B90030    DELAY      MOV CX,3000H
+ 040E E2FE                 LOOP $
+ 0410 C3        	   RET
+                
+ 0000           	   END
+040B  DELAY              0402  LOOP               0400  START              
+
+

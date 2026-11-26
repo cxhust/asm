@@ -1,0 +1,34 @@
+ 0000                      CPU     "8086.TBL"      ; CPU TABLE
+ 0000                      HOF     "INT8"         ; HEX OUTPUT FORMAT
+                
+ 03FC                      org 3fch
+                	
+ 03FC 00        	   dfb service_timer&0ffh
+ 03FD 05        	   dfb  service_timer>>8
+                	  
+ 03FE 00        	   dfb 0
+ 03FF 00        	   dfb 0
+                
+ 0400           	   org 400h
+                
+ 0400 FB        	   sti
+ 0401 EBFE      	   jmp $
+                
+ 0500           	   org 500h
+                
+ 0500           service_timer
+ 0500 8A260000  	   mov ah,[0]
+ 0504 80FC64    	   cmp ah,100
+ 0507 7510      	   jnz skip
+ 0509 B400      	   mov ah,0
+ 050B 88260000  	   mov [0],ah
+ 050F A00100    	   mov al,[1]
+ 0512 FEC0      	   inc al
+ 0514 A20100    	   mov [1],al
+ 0517 E600      	   out 0,al
+                	   
+ 0519 CF        skip	   iret
+                
+ 0000           	   end
+0500  SERVICE_TIMER      0519  SKIP               
+
